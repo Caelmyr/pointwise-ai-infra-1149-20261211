@@ -1,0 +1,33 @@
+{
+  "page": "opening",
+  "readings": [
+    {
+      "strip": "witness",
+      "mask": 0,
+      "rev": 1,
+      "total": 5,
+      "visible": true
+    },
+    {
+      "strip": "witness",
+      "mask": 1,
+      "rev": 1,
+      "total": 2,
+      "visible": true
+    },
+    {
+      "strip": "witness",
+      "mask": 2,
+      "rev": 1,
+      "total": 2,
+      "visible": true
+    },
+    {
+      "strip": "witness",
+      "mask": 3,
+      "rev": 1,
+      "total": 1,
+      "visible": true
+    }
+  ]
+}

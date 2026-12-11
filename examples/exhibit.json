@@ -1,0 +1,27 @@
+{
+  "id": "lantern",
+  "filters": [
+    "amber",
+    "blue"
+  ],
+  "strips": [
+    "witness"
+  ],
+  "jobs": [
+    {
+      "id": "pure-a",
+      "panel": "glass-a",
+      "wanted": 1
+    },
+    {
+      "id": "pure-b",
+      "panel": "glass-b",
+      "wanted": 2
+    },
+    {
+      "id": "mixed",
+      "panel": "glass-ab",
+      "wanted": 3
+    }
+  ]
+}

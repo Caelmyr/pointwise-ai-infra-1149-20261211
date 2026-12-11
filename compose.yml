@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:23400:23400"
+    volumes:
+      - folio:/var/lib/folio
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:23400/healthz',timeout=2)"]
+      timeout: 3s
+      interval: 10s
+      retries: 3
+volumes:
+  folio:
