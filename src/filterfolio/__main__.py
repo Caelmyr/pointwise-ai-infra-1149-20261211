@@ -60,6 +60,14 @@ ROUTES = {
     'strip-delta':(Booking,'strip_changes','first second'),'pending-glass':(Rack,'pending_panels','exhibit'),
     'exact-total':(Analysis,'exact_total','exhibit'),'usage-check':(Station,'usage_check','exhibit'),
     'tally-demo':(Shop,'throughput_by_source',''),
+    'reconcile':(Analysis,'reconciliation','exhibit'),
+    'witness-contrast':(Shop,'witness_contrast',''),
+    'shift-compare':(Shop,'shift_compare',''),
+    'shift-duty':(Shop,'duty_shift',''),
+    'shift-run':(Shop,'run_shift','strategy'),
+    'exact-guard':(Shop,'exact_guard_demo',''),
+    'continuation':(Shop,'continuation_demo',''),
+    'scenario-check':(Shop,'scenario_check',''),
 }
 
 

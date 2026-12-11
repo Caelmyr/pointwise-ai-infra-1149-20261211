@@ -1,0 +1,9 @@
+{
+  "page": "witness-4332",
+  "readings": [
+    {"strip": "witness", "mask": 0, "rev": 1, "total": 4, "visible": true},
+    {"strip": "witness", "mask": 1, "rev": 1, "total": 3, "visible": true},
+    {"strip": "witness", "mask": 2, "rev": 1, "total": 3, "visible": true},
+    {"strip": "witness", "mask": 3, "rev": 1, "total": 2, "visible": true}
+  ]
+}

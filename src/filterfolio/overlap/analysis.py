@@ -57,10 +57,26 @@ class Analysis:
     def fit_check(self,exhibit,strip):
         data = self.strip(exhibit,strip)
         if data['status']!='ready':
-            return {'strip':strip,'checked':False,'status':data['status']}
-        gap = [{'mask':i,'delta':include_count(data['stock'],i)-value}
+            return {'strip':strip,'checked':False,'status':data['status'],
+                    'contradictions':data.get('contradictions',[])}
+        gap = [{'mask':i,'delta':data['rebuilt'][i]-value}
                for i,value in enumerate(data['observed'])]
-        return {'strip':strip,'checked':True,'differences':gap,'all_equal':all(row['delta']==0 for row in gap)}
+        return {'strip':strip,'checked':True,'observed':data['observed'],
+                'reconstructed':data['stock'],'rebuilt':data['rebuilt'],
+                'differences':gap,'all_equal':data['closed'] and all(row['delta']==0 for row in gap)}
+
+    def reconciliation(self,exhibit):
+        report = self.report(exhibit)
+        return {'exhibit':exhibit,'evidence':report['evidence'],
+                'order':'mask index 0 (empty), then registered filters in bit order',
+                'strips':[{'strip':sheet['strip'],'status':sheet['status'],
+                           'raw_counters':sheet.get('observed'),
+                           'exact_groups':sheet.get('stock'),
+                           'rebuilt_counters':sheet.get('rebuilt'),
+                           'closed':sheet.get('closed'),
+                           'contradictions':sheet.get('contradictions',[])}
+                          for sheet in report['strips']],
+                'stock':report['stock']}
 
     def raw_masks(self,exhibit,index):
         setup,data = self.desk.current(exhibit)
@@ -116,5 +132,11 @@ class Analysis:
 
     def exact_total(self,exhibit):
         summary = self.conservation(exhibit)
-        return {**summary,'complete':summary['missing_strips']==0,
-                'balanced':summary['computed_units']==summary['samples']}
+        report = self.report(exhibit)
+        contradictions = [{'strip':sheet['strip'],
+                            'contradictions':sheet['contradictions']}
+                           for sheet in report['strips']
+                           if sheet['status']=='inconsistent']
+        return {**summary,'complete':summary['missing_strips']==0 and not contradictions,
+                'balanced':summary['computed_units']==summary['samples'],
+                'contradictions':contradictions}

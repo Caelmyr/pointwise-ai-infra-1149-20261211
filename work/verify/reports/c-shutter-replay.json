@@ -1,0 +1,1 @@
+{"action":"shutter","after":{"charge":2,"shutter":1,"spent":[0,1,0,0],"step":1},"before":{"charge":2,"shutter":3,"spent":[0,1,0,0],"step":0},"outcome":{"current":1,"previous":3,"state":"shutter-set"},"permit":"173153b06e2450c60314e8a0cb0f226380ed778f3e8590ff2a7f781bcb31c131","request":{"exhibit":"lantern","passes":1,"ref":"narrow-a"}}

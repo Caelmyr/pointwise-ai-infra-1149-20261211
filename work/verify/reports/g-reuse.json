@@ -1,0 +1,1 @@
+{"action":"print","after":{"charge":3,"shutter":3,"spent":[0,1,0,0],"step":0},"before":{"charge":3,"shutter":3,"spent":[0,1,0,0],"step":0},"outcome":{"previous":"real-a","state":"already-used"},"permit":"8981396b34ffbcba9a9bf23ef2e122c64139aa5f0ab60eb9d1804028038893ab","request":{"exhibit":"lantern","panel":"glass-a","ref":"reuse-a","wanted":1}}
